@@ -1,17 +1,27 @@
 package com.app.pokedex.presentation.navigation
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.app.pokedex.presentation.screens.detail.PokemonDetailScreen
+import com.app.pokedex.presentation.screens.home.HomeScreen
 
 sealed class Screen(
     val route: String,
 ) {
     object Home : Screen("home")
 
-    object Detail : Screen("pokemon/\{pokemonId\}") {
+    object Detail : Screen("pokemon/{pokemonId}") {
         fun createRoute(pokemonId: String) = "pokemon/$pokemonId"
     }
 }
 
+@Suppress("ktlint:standard:function-naming")
 @Composable
 fun PokemonNavGraph(
     modifier: Modifier = Modifier,
@@ -24,22 +34,21 @@ fun PokemonNavGraph(
     ) {
         composable(route = Screen.Home.route) {
             HomeScreen(
-                onPokemonClick = { pokemonId ->
+                onPokemonClick = { pokemonId: String ->
                     navController.navigate(Screen.Detail.createRoute(pokemonId))
                 },
             )
         }
 
         composable(
-            route = Screen.Detail.route
-                    arguments = listOf(navArgument("pokemonId") { type = NavType.StringType }),
+            route = Screen.Detail.route,
+            arguments = listOf(navArgument("pokemonId") { type = NavType.StringType }),
         ) { backStackEntry ->
             val pokemonId = backStackEntry.arguments?.getString("pokemonId") ?: "1"
             PokemonDetailScreen(
-                pokemonId = pokemonId
-                        onBackClick = { navController.popBackStack() },
+                pokemonId = pokemonId,
+                onBackClick = { navController.popBackStack() },
             )
         }
     }
 }
-

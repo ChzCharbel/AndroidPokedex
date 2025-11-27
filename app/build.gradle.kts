@@ -67,6 +67,7 @@ dependencies {
     // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
+    implementation(libs.androidx.material)
 
     // Coil
     implementation(libs.coil.compose)

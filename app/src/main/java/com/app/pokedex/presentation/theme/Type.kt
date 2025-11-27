@@ -1,4 +1,4 @@
-package com.app.pokedex.presentation.ui.theme
+package com.app.pokedex.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
